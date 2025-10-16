@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instalación PWA en Móvil</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .step {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .step h3 {
+            color: #2196f3;
+            margin-top: 0;
+        }
+        .code {
+            background: #f0f0f0;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            margin: 10px 0;
+        }
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        .install-button {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 0;
+            display: block;
+            width: 100%;
+        }
+        .install-button:hover {
+            background: #45a049;
+        }
+        .install-button:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <h1>📱 Instalación de PWA en Móvil</h1>
+    
+    <div class="warning">
+        <strong>⚠️ Importante:</strong> Para que la PWA funcione en móviles, necesitas acceder desde HTTPS o desde la misma red local.
+    </div>
+
+    <div class="step">
+        <h3>Paso 1: Configurar XAMPP para acceso móvil</h3>
+        <p>1. Abre XAMPP Control Panel</p>
+        <p>2. Haz clic en "Config" junto a Apache</p>
+        <p>3. Selecciona "httpd.conf"</p>
+        <p>4. Busca la línea que dice:</p>
+        <div class="code">Listen 80</div>
+        <p>5. Cambiarla por:</p>
+        <div class="code">Listen 0.0.0.0:80</div>
+        <p>6. Busca y descomenta (quita el #) estas líneas:</p>
+        <div class="code">
+            LoadModule rewrite_module modules/mod_rewrite.so<br>
+            LoadModule headers_module modules/mod_headers.so
+        </div>
+        <p>7. Reinicia Apache en XAMPP</p>
+    </div>
+
+    <div class="step">
+        <h3>Paso 2: Obtener tu IP local</h3>
+        <p>En Windows, abre CMD y ejecuta:</p>
+        <div class="code">ipconfig</div>
+        <p>Busca "Dirección IPv4" (algo como 192.168.1.100)</p>
+        <p>Tu URL será: <strong>http://TU_IP/ejemplo1/</strong></p>
+    </div>
+
+    <div class="step">
+        <h3>Paso 3: Acceder desde el móvil</h3>
+        <p>1. Conecta tu móvil a la misma red WiFi</p>
+        <p>2. Abre el navegador en el móvil</p>
+        <p>3. Ve a: <strong>http://TU_IP/ejemplo1/</strong></p>
+        <p>4. Deberías ver tu PWA</p>
+    </div>
+
+    <div class="step">
+        <h3>Paso 4: Instalar la PWA</h3>
+        <h4>En Android (Chrome):</h4>
+        <p>1. Abre Chrome en tu móvil</p>
+        <p>2. Ve a tu PWA</p>
+        <p>3. Toca el menú (3 puntos) → "Instalar app" o "Agregar a pantalla de inicio"</p>
+        
+        <h4>En iOS (Safari):</h4>
+        <p>1. Abre Safari en tu iPhone/iPad</p>
+        <p>2. Ve a tu PWA</p>
+        <p>3. Toca el botón "Compartir" (cuadrado con flecha)</p>
+        <p>4. Selecciona "Agregar a pantalla de inicio"</p>
+    </div>
+
+    <div class="step">
+        <h3>Paso 5: Verificar instalación</h3>
+        <p>✅ La app aparece en el menú de aplicaciones</p>
+        <p>✅ Se abre sin barra del navegador</p>
+        <p>✅ Funciona offline (después de cargar una vez)</p>
+        <p>✅ Tiene su propio icono</p>
+    </div>
+
+    <div class="success">
+        <strong>🎉 ¡Listo!</strong> Tu PWA ya está instalada como aplicación nativa en tu móvil.
+    </div>
+
+    <div class="step">
+        <h3>Alternativa: Usar ngrok para HTTPS</h3>
+        <p>Para una mejor experiencia (HTTPS real), puedes usar ngrok:</p>
+        <p>1. Descarga ngrok de <a href="https://ngrok.com" target="_blank">ngrok.com</a></p>
+        <p>2. Ejecuta: <code>ngrok http 80</code></p>
+        <p>3. Usa la URL HTTPS que te proporcione</p>
+    </div>
+
+    <button class="install-button" onclick="checkPWAInstall()">
+        Verificar si es instalable
+    </button>
+
+    <script>
+        function checkPWAInstall() {
+            if ('serviceWorker' in navigator) {
+                alert('✅ Service Worker soportado\n✅ PWA compatible');
+            } else {
+                alert('❌ Tu navegador no soporta PWA');
+            }
+            
+            // Verificar si ya está instalada
+            if (window.matchMedia('(display-mode: standalone)').matches) {
+                alert('🎉 ¡Ya estás usando la PWA instalada!');
+            } else {
+                alert('📱 Puedes instalar esta PWA desde el menú del navegador');
+            }
+        }
+    </script>
+</body>
+</html>
