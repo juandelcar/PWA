@@ -1,15 +1,15 @@
 //Ejemplo mas practico de un service worker para una PWA
 
 //t.Nombre sw y los archivos a cachear
-const CACHE_NAME= "mi-cache";
-const BASE_PATH= "/pwa-ejemplo10c/"; 
+const CACHE_NAME= "mi-cache-v2";
+const BASE_PATH= "./"; 
 const urlsToCache = [
     `${BASE_PATH}index.html`,
     `${BASE_PATH}style.css`,
     `${BASE_PATH}manifest.json`,
     `${BASE_PATH}offline.html`,
-    `${BASE_PATH}icons/logox192.png`,
-    `${BASE_PATH}icons/logox512.png`,
+    `${BASE_PATH}icons/icon-192x192.png`,
+    `${BASE_PATH}icons/icon-512x512.png`,
 ];
 
 // INSTALL -> Se ejecuta al instalar el service worker

@@ -2,12 +2,12 @@
   "name": "Mi Primera PWA",
   "short_name": "PWA Demo",
   "description": "Una aplicación web progresiva de ejemplo",
-  "start_url": "/ejemplo1/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#2196f3",
   "orientation": "portrait-primary",
-  "scope": "/ejemplo1/",
+  "scope": "./",
   "icons": [
     {
       "src": "icons/icon-72x72.png",
